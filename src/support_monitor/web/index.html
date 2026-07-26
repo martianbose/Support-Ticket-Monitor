@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Customer support operations and SLA monitoring.">
+    <title>Relay Desk · Support Operations</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><span class="mark">R</span><span><strong>Relay Desk</strong><small>Support operations</small></span></a>
+      <nav><a href="#queue">Queue</a><a href="#performance">Performance</a><a href="/docs">API docs</a></nav>
+      <span class="online"><i></i>Support online</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">Customer care command center</p><h1>Every request.<br><em>Right on time.</em></h1><p>Prioritize the conversations that matter, protect service levels, and keep every customer moving forward.</p></div>
+        <div class="actions"><button class="primary" id="new-ticket-button">New ticket</button><a class="secondary" href="/tickets/export.csv">Export report</a></div>
+      </section>
+
+      <section class="metrics">
+        <article><span>Open tickets</span><strong id="open-count">—</strong><small>Active customer requests</small></article>
+        <article class="risk"><span>SLA at risk</span><strong id="risk-count">—</strong><small>Less than two hours remain</small></article>
+        <article class="breach"><span>SLA breached</span><strong id="breach-count">—</strong><small>Response window exceeded</small></article>
+        <article><span>Average resolution</span><strong id="resolution-time">—</strong><small>Hours across resolved tickets</small></article>
+      </section>
+
+      <section class="workspace" id="queue">
+        <article class="panel queue">
+          <div class="panel-head">
+            <div><p class="eyebrow">Live service queue</p><h2>Tickets needing attention</h2></div>
+            <div class="filters"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search ticket or customer…" aria-label="Search tickets"></label><select id="status-filter"><option value="active">Active</option><option value="all">All tickets</option><option value="new">New</option><option value="open">Open</option><option value="pending">Pending</option><option value="resolved">Resolved</option></select></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ticket</th><th>Priority</th><th>Owner</th><th>SLA</th><th>Status</th></tr></thead>
+              <tbody id="ticket-table"><tr><td colspan="5" class="empty">Loading the support queue…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+        <aside class="panel focus">
+          <div class="panel-head"><div><p class="eyebrow">Queue intelligence</p><h2>Focus next</h2></div><span id="focus-count">—</span></div>
+          <div id="focus-list"><p class="empty">Prioritizing tickets…</p></div>
+        </aside>
+      </section>
+
+      <section class="performance" id="performance">
+        <article class="panel coverage">
+          <div class="panel-head"><div><p class="eyebrow">Team coverage</p><h2>Workload by owner</h2></div></div>
+          <div id="owner-list"></div>
+        </article>
+        <article class="panel service">
+          <div class="panel-head"><div><p class="eyebrow">Service pulse</p><h2>Today at a glance</h2></div></div>
+          <div class="service-grid">
+            <div><span>Resolved</span><strong id="resolved-count">—</strong></div>
+            <div><span>Unassigned</span><strong id="unassigned-count">—</strong></div>
+            <div><span>Total tracked</span><strong id="total-count">—</strong></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="ticket-dialog">
+      <form id="ticket-form">
+        <div class="dialog-head"><div><p class="eyebrow">Customer request</p><h2>Create a ticket</h2></div><button type="button" id="close-button" aria-label="Close">×</button></div>
+        <div class="two"><label>Customer<input name="customer" required maxlength="100" placeholder="Customer name"></label><label>Email<input name="email" type="email" required placeholder="name@example.com"></label></div>
+        <label>Subject<input name="subject" required minlength="3" maxlength="200" placeholder="How can we help?"></label>
+        <div class="two"><label>Category<select name="category"><option>Technical</option><option>Billing</option><option>Account</option><option>Delivery</option><option>General</option></select></label><label>Priority<select name="priority"><option value="medium">Medium</option><option value="low">Low</option><option value="high">High</option><option value="critical">Critical</option></select></label></div>
+        <label>Assign to<select name="assignee"><option>Unassigned</option><option>Maya Chen</option><option>Jon Bell</option><option>Amir Khan</option></select></label>
+        <p class="feedback" id="form-feedback" role="status"></p>
+        <button class="primary submit" type="submit">Create ticket</button>
+      </form>
+    </dialog>
+  </body>
+</html>

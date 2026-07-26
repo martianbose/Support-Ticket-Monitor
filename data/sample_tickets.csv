@@ -1,0 +1,5 @@
+ticket_id,customer,email,subject,category,priority,status,assignee
+TKT-1048,Alicia Morgan,alicia@example.com,Cannot access billing portal,Account,high,open,Maya Chen
+TKT-1047,Leon Tan,leon@example.com,Shipment tracking has not updated,Delivery,medium,pending,Jon Bell
+TKT-1046,Priya Nair,priya@example.com,Production integration is offline,Technical,critical,open,Maya Chen
+TKT-1045,Daniel Reed,daniel@example.com,Request to update invoice address,Billing,low,new,Unassigned
